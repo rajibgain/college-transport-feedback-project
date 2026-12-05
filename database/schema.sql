@@ -51,16 +51,20 @@ CREATE TABLE IF NOT EXISTS route_feedback (
   INDEX idx_feedback_route_time (route_id, submitted_at)
 );
 
--- Default route and bus directory so dropdowns are ready out of the box (edit or add real routes/buses on Buses & routes).
+-- Default route and bus directory matching the five campus shuttle routes (editable on Buses & routes).
 -- arrival_observation and route_feedback intentionally start empty for real student/field data.
 INSERT INTO transport_route (code,name,origin,destination,active) VALUES
-  ('R01','North Shuttle (Demo)','North Pickup Point (Demo)','Techno India University, Kolkata',TRUE),
-  ('R02','Central Shuttle (Demo)','Central Pickup Point (Demo)','Techno India University, Kolkata',TRUE),
-  ('R03','East Shuttle (Demo)','East Pickup Point (Demo)','Techno India University, Kolkata',TRUE)
+  ('R01','Salt Lake Sector V','Salt Lake Sector V','Techno India University, Kolkata',TRUE),
+  ('R02','Howrah','Howrah','Techno India University, Kolkata',TRUE),
+  ('R03','Garia','Garia','Techno India University, Kolkata',TRUE),
+  ('R04','Barasat','Barasat','Techno India University, Kolkata',TRUE),
+  ('R05','Behala','Behala','Techno India University, Kolkata',TRUE)
 ON DUPLICATE KEY UPDATE name=VALUES(name),origin=VALUES(origin),destination=VALUES(destination),active=VALUES(active);
 
 INSERT INTO bus (registration_number,capacity,route_id,active) VALUES
-  ('TIU-DEMO-01',40,(SELECT id FROM transport_route WHERE code='R01'),TRUE),
-  ('TIU-DEMO-02',36,(SELECT id FROM transport_route WHERE code='R02'),TRUE),
-  ('TIU-DEMO-03',42,(SELECT id FROM transport_route WHERE code='R03'),TRUE)
+  ('TIU-BUS-01',40,(SELECT id FROM transport_route WHERE code='R01'),TRUE),
+  ('TIU-BUS-02',40,(SELECT id FROM transport_route WHERE code='R02'),TRUE),
+  ('TIU-BUS-03',40,(SELECT id FROM transport_route WHERE code='R03'),TRUE),
+  ('TIU-BUS-04',40,(SELECT id FROM transport_route WHERE code='R04'),TRUE),
+  ('TIU-BUS-05',40,(SELECT id FROM transport_route WHERE code='R05'),TRUE)
 ON DUPLICATE KEY UPDATE capacity=VALUES(capacity),route_id=VALUES(route_id),active=VALUES(active);
