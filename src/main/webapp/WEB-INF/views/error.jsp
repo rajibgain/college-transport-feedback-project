@@ -1,0 +1,3 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TIU Transport · System message</title><link rel="stylesheet" href="<c:url value='/assets/app.css'/>"></head><body><jsp:include page="/WEB-INF/views/includes/nav.jsp"/><main class="page"><section class="panel error-panel"><span class="badge warning">System message</span><h1>We could not complete that request</h1><p><c:out value="${error}"/></p><a class="button secondary" href="<c:url value='/dashboard'/>">Return to overview</a></section></main></body></html>

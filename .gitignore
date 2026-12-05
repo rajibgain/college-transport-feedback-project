@@ -1,0 +1,12 @@
+# Local runtime, database files, passwords, logs, and bundled tools
+.runtime/
+
+# Maven build artifacts
+target/
+
+# IDE & OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
