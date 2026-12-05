@@ -21,7 +21,7 @@ An Advanced Java/Jakarta EE assignment project for recording TIU bus arrival per
 
 ## Setup and run
 
-1. Create the database and insert the demonstration rows:
+1. Create the empty database and tables:
 
    ```sql
    SOURCE database/schema.sql;
@@ -58,19 +58,17 @@ An Advanced Java/Jakarta EE assignment project for recording TIU bus arrival per
 
 ## Demonstration path
 
-1. Open **Overview** and review the five-day route comparison.
-2. Open **Observations** and show the scheduled-versus-actual log. Add one observation from a real collection day.
-3. Open **Student feedback** and explain that the feedback table has no name, email, or phone fields. If you submit a live test comment, use a demo database so it does not mix with real collection results.
-4. Open **Buses & routes** and demonstrate updating a route or bus, then pausing/activating it.
-5. Open **Weekly report** and select 30 November through 4 December 2026. R01 and R03 meet the sample frequent-delay threshold; R02 does not.
-6. Explain that SQL sample rows are labeled demo data. Show the completed observation log for five actual collection days as your evidence.
-
-For a fresh repeat, rerunning the SQL script upserts the route, bus, and observation sample rows. The example feedback is inserted once. Records users submit in the browser are retained.
+1. Open **Buses & routes** and add or update routes and assigned buses, then show pause/activate.
+2. Open **Observations** and show the scheduled-versus-actual log across five or more collection days.
+3. Open **Student feedback** and explain that the feedback table has no name, email, or phone fields.
+4. Open **Overview** and review the route reliability summary.
+5. Open **Weekly report**, select the five-day range, click **Update report** to highlight frequently delayed routes, and click **Download PDF** to export the formatted report.
+6. Show the completed field log (`docs/observation-log-template.csv`) alongside the live database records.
 
 ## Project layout
 
 ```text
-database/schema.sql                 MySQL tables, indexes, constraints, and demo data
+database/schema.sql                 MySQL tables, indexes, and constraints (blank starter schema)
 docs/PROJECT_DOCUMENTATION.md       Report-ready design and implementation notes
 docs/VIVA.md                        Viva preparation questions and concise answers
 docs/observation-log-template.csv   Field sheet for five or more actual collection days
@@ -91,11 +89,11 @@ This is a classroom demonstration app. It does not include user login, staff-rol
 
 ## Final submission checklist
 
-- Replace fictional route and bus placeholders only with details confirmed by the TIU transport office.
-- Collect actual scheduled and arrival times on at least five separate service days. Fill and submit `docs/observation-log-template.csv`; do not describe the SQL sample rows as field measurements.
-- Check with your teacher how to read the brief's date `5/12/2026`. In India it commonly means 5 December 2026, but a different date format would mean May 12.
-- Submit the project source, documentation, and completed field log. Take clear screenshots of the dashboard, observation log, and weekly report for your demonstration notes.
-- Review the viva answers and explain the code in your own words. Be ready to describe the demo data and the app's no-login limitation.
+- Add your real TIU routes, buses, 5+ days of arrival observations, and student feedback in the app.
+- Fill and submit `docs/observation-log-template.csv` with your 5+ actual service-day observations.
+- Add your name, roll number, and screenshots to `docs/PROJECT_DOCUMENTATION.md`.
+- Submit the project source, documentation, completed field log, and exported weekly PDF report.
+- Review `docs/VIVA.md` and practice explaining the SQL delay formula, the 3-observation/50% threshold, OpenPDF report export, and the no-login limitation in your own words.
 
 ## Troubleshooting
 

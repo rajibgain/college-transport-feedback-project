@@ -2,9 +2,9 @@
 
 ## Short project introduction
 
-Personalize this introduction. Only claim that actual observations were collected after you have completed the five-day field log; the SQL rows included with the project are examples.
+Personalize this introduction before presenting.
 
-"My project is the Techno India University, Kolkata — Transport Delay and Route Feedback System. It uses Jakarta Servlets and JSP with JDBC and MySQL. Staff can maintain routes and buses and record scheduled versus actual arrival times. Students can submit route feedback without entering name or contact fields. The application summarizes average delay and on-time performance and flags recurring delays in a weekly report. The included five-date records are sample data for a repeatable demonstration, and the separate field-log template is where actual collection evidence belongs."
+"My project is the Techno India University, Kolkata — Transport Delay and Route Feedback System. It uses Jakarta Servlets and JSP with JDBC and MySQL, plus OpenPDF for weekly report export. Staff can maintain routes and buses and record scheduled versus actual arrival times. Students can submit route feedback without entering name or contact fields. The application summarizes average delay and on-time performance, flags recurring delays in a weekly report, and lets us download that report as a PDF."
 
 ## Questions and answers
 
@@ -38,7 +38,11 @@ It needs at least three observations in the selected period, and at least half o
 
 ### 8. How do you meet the five-day observation requirement?
 
-The demo dataset has records for five separate dates. For the assignment evidence, I also observe the TIU buses and complete the field log on at least five service days. Demo data is identified separately from actual collection.
+We collect scheduled and actual arrival times from at least five separate service days, enter them on the Observations page into MySQL, and keep the matching field log in `docs/observation-log-template.csv`.
+
+### 9. How is the PDF report generated?
+
+When you click **Download PDF** on the Weekly report or Overview page, `ReportServlet` (`/reports` with `format=pdf` or `/reports/pdf`) fetches the weekly route summary and period observations from `TransportDao` and uses `ReportPdfExporter` (built with OpenPDF) to stream an A4 PDF download to the browser.
 
 ### 9. Why are route and bus records paused instead of deleted?
 
@@ -66,27 +70,23 @@ It writes a value into the page while escaping HTML characters by default, which
 
 ### 15. What are current limitations?
 
-There is no login or staff authorization, and the demo data is illustrative. A real deployment needs access control, real field collection, backups, and review by the transport office.
+There is no login or staff authorization, and CSRF protection/rate limiting are not included. A real production deployment needs access control, HTTPS, backups, and review by the transport office.
 
 ## Suggested 4-minute teacher demonstration
 
 1. **0:00–0:30 — Problem and goal.** Explain that the project creates one dated record for a route delay and gives transport staff a route-level summary.
 2. **0:30–1:00 — Architecture.** Point out the browser/JSP pages, the Servlets that validate requests, TransportDao/JDBC, and MySQL.
-3. **1:00–1:40 — Overview.** Show the counts and explain that delay averages use `max(actual − scheduled, 0)`. Identify the five-day SQL rows as sample data.
-4. **1:40–2:20 — Observations.** Show the schedule and actual-time fields, the route/bus pairing, and the log. Use only a clearly labeled demo entry if you need to submit a new row live.
+3. **1:00–1:40 — Overview.** Show the counts and explain that delay averages use `max(actual − scheduled, 0)`.
+4. **1:40–2:20 — Observations.** Show the schedule and actual-time fields, the route/bus pairing, and the five-day observation log.
 5. **2:20–2:50 — Feedback.** Show category/rating/comment fields and explain that the feedback table has no name, email, or phone fields. Mention technical server logs accurately if asked about privacy.
 6. **2:50–3:20 — Directory.** Show bus/route editing and pause/reactivate behavior. Explain that historical rows remain available after pausing.
-7. **3:20–4:00 — Report and evidence.** Open 30 November–4 December 2026, compare R01/R03 (flagged) with R02 (not flagged in the seeded sample), then show your completed field log for at least five real service dates.
+7. **3:20–4:00 — Report, PDF & evidence.** Select the five-day range, show any routes meeting the frequent-delay threshold, click **Download PDF** to open the generated PDF report, and show your completed CSV field log.
 
 If there is time, show one rejected invalid input (such as a report longer than seven days) to demonstrate validation without creating a fake arrival record.
 
-If you add a live test record, use a disposable demo database so it does not get mistaken for a real TIU observation.
-
 ## Final manual checklist
 
-- Confirm route names, origins, bus IDs, and capacities with the TIU transport office before replacing the fictional placeholders.
-- Collect and enter observations on at least five different service dates. Keep the completed CSV field log as evidence; never present the illustrative SQL records as field-collected data.
-- Review the assignment's due-date format with the teacher: `5/12/2026` can mean 5 December or May 12 depending on date convention.
+- Collect and enter real route/bus details and arrival observations on at least five different service dates. Keep `docs/observation-log-template.csv` filled as evidence.
 - Start MySQL, set DB_URL/DB_USER/DB_PASSWORD in the same terminal that starts Tomcat, then check the app URL before class.
-- Bring the source ZIP, documentation, completed field log, and screenshots of the overview, observation log, and weekly report if screenshots are accepted.
-- Practice explaining the SQL formula, the three-observation/50% threshold, and the no-login limitation in your own words.
+- Bring the source ZIP, documentation, completed field log, downloaded PDF report, and screenshots of the overview, observation log, and weekly report.
+- Practice explaining the SQL formula, the three-observation/50% threshold, OpenPDF report export, and the no-login limitation in your own words.

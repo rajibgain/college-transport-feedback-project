@@ -31,7 +31,6 @@ Bus delays and route issues are often reported informally. Without a common reco
 - Each bus has one current assigned route. Historical observations retain the route selected when the record was entered.
 - A trip observation represents a bus arriving at one named stop on one date.
 - Dates and times use the TIU local time zone, Asia/Kolkata. Arrival entry is recorded to the nearest minute; the model assumes scheduled and actual time are on the same service date.
-- The sample uses dates 30 November through 4 December 2026.
 - Early or on-time arrival contributes zero minutes to average delay and counts as on time.
 - A route is “frequently delayed” for the selected period when it has at least three observations and at least 50% of them arrived late.
 - The feedback form and feedback table have no student name, email, or phone fields. Tomcat may retain technical request metadata in its server logs, so avoid promising that no technical metadata exists.
@@ -46,8 +45,8 @@ Bus delays and route issues are often reported informally. Without a common reco
 | Student route feedback | Feedback form stores route, category, rating, message, and submission time without a student identity. |
 | Average delay per route | Weekly SQL aggregation averages max(actual − scheduled, 0) minutes. |
 | Identify frequently delayed routes | Report applies the stated minimum-count and 50% late-arrival threshold. |
-| Weekly performance report | Select a start and end date up to six days apart; the report compares observations, late count, delay, and on-time rate. |
-| At least five observation days | Demo SQL has sample arrival records on five separate dates. The field log template supports actual collection evidence. |
+| Weekly performance report | Select a start and end date up to six days apart; the report compares observations, late count, delay, and on-time rate, with a **Download PDF** export (`ReportPdfExporter`). |
+| At least five observation days | Observations are entered across five or more separate service dates in the app and logged in `docs/observation-log-template.csv`. |
 
 ## Technology stack
 
@@ -93,17 +92,15 @@ The weekly route query groups observations by route and date range. It calculate
 3. Record the actual arrival time from a clock at the stop. Use a consistent clock and time zone.
 4. Enter the observation into the web form and preserve a copy in observation-log-template.csv.
 5. Record unusual conditions in the field sheet notes, such as traffic, road works, weather, or a special event.
-6. Submit the field sheet with the project demonstration. Keep the sample SQL data labeled as sample; do not present it as field-collected evidence.
-
-The included sample dates are Monday 30 November to Friday 4 December 2026. Each of three demo routes has one observation on each date, for 15 sample observations total. For those sample rows, R01 has five late arrivals, R02 has two, and R03 has three. These values demonstrate the calculation only.
+6. Submit the filled field sheet (`docs/observation-log-template.csv`) and the exported weekly PDF report with the project demonstration.
 
 ## Main screens
 
-1. **Overview:** active route and bus counts, observation count, overall average delay, weekly route comparison, and recent feedback.
+1. **Overview:** active route and bus counts, observation count, overall average delay, weekly route comparison with **Download PDF** shortcut, and recent feedback.
 2. **Arrival observations:** observation entry form and recent arrival log with early/on-time/late difference.
 3. **Student feedback:** category, rating, and comment submission without name/contact fields, plus recent feedback log.
 4. **Buses & routes:** route and bus create/update forms, plus activate/pause controls.
-5. **Weekly report:** date range filter, observation counts, late count, average delay, on-time percentage, and repeated-delay flag.
+5. **Weekly report:** date range filter, observation counts, late count, average delay, on-time percentage, repeated-delay flag, and **Download PDF** export.
 
 ## Validation and data handling
 
@@ -146,4 +143,4 @@ There is no JUnit suite in this project yet. The checks above were live manual H
 
 ## Conclusion
 
-The application demonstrates a Java web flow from JSP forms to servlet validation, JDBC persistence, and grouped SQL reporting. The five-date sample supports a repeatable demonstration, while the field-log procedure provides a clear way to meet the assignment requirement using real transport observations. Before submission, replace demo placeholders only with transport-office-confirmed details and attach five or more actual service-day observations.
+The application demonstrates a Java web flow from JSP forms to servlet validation, JDBC persistence, grouped SQL reporting, and OpenPDF report generation. Starting from a clean, blank database schema ensures that all stored observations and student feedback represent real field data collected for the assignment.
