@@ -10,7 +10,7 @@ Submission: Project demonstration, documentation, and viva
 
 The system records TIU bus arrival observations and student feedback against transport routes. Staff can maintain route and bus records, then enter a date, stop, scheduled arrival, and actual arrival for each trip observation. A student can submit a route comment with a category and rating without entering a name, email, or phone number. The application calculates route average delay and on-time rate and produces a report for a selected period of up to seven days. A route is flagged as frequently delayed when at least three trips were observed and at least half were late.
 
-The database includes a five-date sample period from 30 November to 4 December 2026 for the demonstration. These are clearly identified as illustrative records. The submitted assignment should also include a completed field sheet based on real observations from the TIU transport service.
+The database starts blank (schema only) so that only real observations and student feedback collected for the assignment are stored. Record at least five service days of observations in the application and retain the filled field sheet in `docs/observation-log-template.csv`.
 
 ## Problem statement
 
@@ -55,6 +55,7 @@ Bus delays and route issues are often reported informally. Without a common reco
 - Jakarta Servlet 6.0 and JSP on Apache Tomcat 10.1
 - JDBC with MySQL Connector/J
 - MySQL 8
+- OpenPDF 2.0.3 (`com.github.librepdf:openpdf`) for weekly report PDF export
 - HTML, CSS, JSP Expression Language, and JSTL
 - Maven WAR packaging
 
@@ -138,7 +139,7 @@ There is no JUnit suite in this project yet. The checks above were live manual H
 - Add authenticated staff and student roles before using beyond the classroom demo.
 - Add CSRF defenses, request throttling, secure transport (HTTPS), and a privacy review before any shared or public deployment.
 - Add a separate scheduled-date field if overnight service times must be represented accurately.
-- Add CSV/PDF export and configurable reporting periods.
+- Add CSV export and configurable reporting periods.
 - Support multiple scheduled stops and trips per bus in a normalized timetable model.
 - Add charting and trend comparisons across weeks.
 - Collect real observations across multiple routes and verify a feedback review process with the transport office.

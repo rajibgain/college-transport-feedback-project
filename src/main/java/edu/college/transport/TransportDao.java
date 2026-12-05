@@ -139,18 +139,44 @@ public class TransportDao {
         }
     }
 
+    private static final String OBSERVATION_SELECT =
+            "SELECT o.observation_date,b.registration_number,r.code,r.name,o.stop_name,o.scheduled_time,o.actual_time,"
+                    + DELAY_MINUTES + " AS delay_minutes "
+                    + "FROM arrival_observation o JOIN bus b ON b.id=o.bus_id JOIN transport_route r ON r.id=o.route_id ";
+
     public List<Observation> listRecentObservations() throws SQLException {
-        String sql = "SELECT o.observation_date,b.registration_number,r.code,r.name,o.stop_name,o.scheduled_time,o.actual_time," + DELAY_MINUTES + " AS delay_minutes "
-                + "FROM arrival_observation o JOIN bus b ON b.id=o.bus_id JOIN transport_route r ON r.id=o.route_id "
-                + "ORDER BY o.observation_date DESC,o.scheduled_time DESC LIMIT 50";
+        String sql = OBSERVATION_SELECT + "ORDER BY o.observation_date DESC,o.scheduled_time DESC LIMIT 50";
+        try (Connection c = Db.getConnection(); PreparedStatement p = c.prepareStatement(sql)) {
+            return readObservations(p);
+        }
+    }
+
+    /** Lists all arrival observations within the inclusive date window for reporting exports. */
+    public List<Observation> listObservationsBetween(LocalDate from, LocalDate through) throws SQLException {
+        String sql = OBSERVATION_SELECT
+                + "WHERE o.observation_date BETWEEN ? AND ? "
+                + "ORDER BY o.observation_date ASC,r.code ASC,o.scheduled_time ASC";
+        try (Connection c = Db.getConnection(); PreparedStatement p = c.prepareStatement(sql)) {
+            p.setDate(1, Date.valueOf(from));
+            p.setDate(2, Date.valueOf(through));
+            return readObservations(p);
+        }
+    }
+
+    private List<Observation> readObservations(PreparedStatement p) throws SQLException {
         List<Observation> rows = new ArrayList<>();
-        try (Connection c = Db.getConnection(); PreparedStatement p = c.prepareStatement(sql); ResultSet r = p.executeQuery()) {
+        try (ResultSet r = p.executeQuery()) {
             while (r.next()) {
-                Observation x = new Observation(); x.setObservationDate(r.getDate("observation_date").toLocalDate());
-                x.setBusNumber(r.getString("registration_number")); x.setRouteCode(r.getString("code"));
-                x.setRouteName(r.getString("name")); x.setStopName(r.getString("stop_name"));
-                x.setScheduledTime(r.getTime("scheduled_time").toLocalTime()); x.setActualTime(r.getTime("actual_time").toLocalTime());
-                x.setDelayMinutes(r.getLong("delay_minutes")); rows.add(x);
+                Observation x = new Observation();
+                x.setObservationDate(r.getDate("observation_date").toLocalDate());
+                x.setBusNumber(r.getString("registration_number"));
+                x.setRouteCode(r.getString("code"));
+                x.setRouteName(r.getString("name"));
+                x.setStopName(r.getString("stop_name"));
+                x.setScheduledTime(r.getTime("scheduled_time").toLocalTime());
+                x.setActualTime(r.getTime("actual_time").toLocalTime());
+                x.setDelayMinutes(r.getLong("delay_minutes"));
+                rows.add(x);
             }
         }
         return rows;

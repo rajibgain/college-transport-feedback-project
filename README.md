@@ -9,10 +9,8 @@ An Advanced Java/Jakarta EE assignment project for recording TIU bus arrival per
 - Accept route feedback with category and 1–5 rating without requesting student identity fields.
 - Report average delay and on-time rate by route.
 - Flag a route as frequently delayed when it has at least 3 observations in the chosen period and at least half arrived late.
-- Generate a date-filtered weekly report for up to seven consecutive days.
-- Include sample records for five consecutive dates (30 November–4 December 2026) in `database/schema.sql`.
-
-The five-day SQL rows are **illustrative demo data**, not a claim that real bus observations were collected. The route labels and TIU-DEMO bus identifiers are fictional placeholders; replace them with official routes and fleet data from the TIU transport office. For the assignment demonstration, collect actual TIU bus observations and retain the filled field log in `docs/observation-log-template.csv`.
+- Generate a date-filtered weekly report for up to seven consecutive days, with one-click **Download PDF** export.
+- Starts with a clean, blank database schema (`database/schema.sql`) ready for real student feedback and five-day bus observations (retain the field log in `docs/observation-log-template.csv`).
 
 ## Requirements
 
