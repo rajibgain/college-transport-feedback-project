@@ -51,4 +51,16 @@ CREATE TABLE IF NOT EXISTS route_feedback (
   INDEX idx_feedback_route_time (route_id, submitted_at)
 );
 
--- Clean schema with no preloaded demo rows. Add routes, buses, observations, and feedback through the application.
+-- Default route and bus directory so dropdowns are ready out of the box (edit or add real routes/buses on Buses & routes).
+-- arrival_observation and route_feedback intentionally start empty for real student/field data.
+INSERT INTO transport_route (code,name,origin,destination,active) VALUES
+  ('R01','North Shuttle (Demo)','North Pickup Point (Demo)','Techno India University, Kolkata',TRUE),
+  ('R02','Central Shuttle (Demo)','Central Pickup Point (Demo)','Techno India University, Kolkata',TRUE),
+  ('R03','East Shuttle (Demo)','East Pickup Point (Demo)','Techno India University, Kolkata',TRUE)
+ON DUPLICATE KEY UPDATE name=VALUES(name),origin=VALUES(origin),destination=VALUES(destination),active=VALUES(active);
+
+INSERT INTO bus (registration_number,capacity,route_id,active) VALUES
+  ('TIU-DEMO-01',40,(SELECT id FROM transport_route WHERE code='R01'),TRUE),
+  ('TIU-DEMO-02',36,(SELECT id FROM transport_route WHERE code='R02'),TRUE),
+  ('TIU-DEMO-03',42,(SELECT id FROM transport_route WHERE code='R03'),TRUE)
+ON DUPLICATE KEY UPDATE capacity=VALUES(capacity),route_id=VALUES(route_id),active=VALUES(active);
